@@ -32,16 +32,10 @@ jobs:
         run: npm run build
 
       # Configure Git identity
-      - name: Configure Git
-        run: |
-          git config --global user.name "Meghana240806"
-          git config --global user.email "2300030245@kluniversity.in"
-
-      # Deploy to GitHub Pages
       - name: Deploy to GitHub Pages
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          
-          npm install -g gh-pages
-          gh-pages -d dist -r https://x-access-token:${GITHUB_TOKEN}@github.com/Meghana240806/CICD-practical1
+  run: |
+    git config --global user.name "Meghana240806"
+    git config --global user.email "2300030245@kluniversity.in"
+
+    npm install -g gh-pages
+    gh-pages -d dist -r https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/Meghana240806/CICD-practical1
