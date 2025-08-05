@@ -42,7 +42,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git config --global user.name "Meghana240806"
-          git config --global user.email "2300030245@kluniversity.in"
+          
           npm install -g gh-pages
           gh-pages -d dist -r https://x-access-token:${GITHUB_TOKEN}@github.com/Meghana240806/CICD-practical1
